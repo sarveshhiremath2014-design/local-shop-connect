@@ -1,15 +1,14 @@
 
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+import { getAuth } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import { getFirestore } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
 const firebaseConfig = {
-  
   apiKey: "AIzaSyAvtVGqiMQhk6ck9X8RtPinIHrnaQtB5mM",
   authDomain: "local-shop-connect-6c1bd.firebaseapp.com",
+  databaseURL: "https://local-shop-connect-6c1bd-default-rtdb.firebaseio.com",
   projectId: "local-shop-connect-6c1bd",
   storageBucket: "local-shop-connect-6c1bd.firebasestorage.app",
   messagingSenderId: "295017403301",
@@ -17,6 +16,10 @@ const firebaseConfig = {
   measurementId: "G-LT2BW95PDR"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+
+export const auth = getAuth(app);
+
+export const db = getFirestore(app);
+
+console.log("Local Shop Connect Firebase initialized!");
