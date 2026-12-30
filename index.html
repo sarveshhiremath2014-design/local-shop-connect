@@ -176,8 +176,14 @@
 
   <script>
     function selectRole(role) {
-      document.getElementById("message").textContent =
-        role + " mode selected! Registration coming soon.";
+  if (role === "Customer") {
+    window.location.href = "customer-register.html";
+  }
+
+  if (role === "Shopkeeper") {
+    window.location.href = "shopkeeper-register.html";
+  }
+    }
     }
   </script>
   <p id="firebaseStatus">Checking Firebase...</p>
