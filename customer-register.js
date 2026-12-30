@@ -1,11 +1,17 @@
 
-import { auth } from "./firebase.js";
+import { auth, db } from "./firebase.js";
 
 import {
   createUserWithEmailAndPassword,
   updateProfile,
   sendEmailVerification
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const form = document.getElementById("customerForm");
 const message = document.getElementById("message");
@@ -19,27 +25,40 @@ form.addEventListener("submit", async (event) => {
   const address = document.getElementById("address").value.trim();
   const password = document.getElementById("password").value;
 
-  message.textContent = "Creating your account...";
-
   try {
-    const result = await createUserWithEmailAndPassword(
+    message.textContent = "Creating your account...";
+
+    const userCredential = await createUserWithEmailAndPassword(
       auth,
       email,
       password
     );
 
-    await updateProfile(result.user, {
+    const user = userCredential.user;
+
+    await updateProfile(user, {
       displayName: name
     });
 
-    await sendEmailVerification(result.user);
+    await setDoc(doc(db, "users", user.uid), {
+      uid: user.uid,
+      name: name,
+      email: email,
+      phone: phone,
+      address: address,
+      role: "customer",
+      createdAt: serverTimestamp()
+    });
+
+    await sendEmailVerification(user);
 
     message.textContent =
-      "Account created! Please check your email and verify your account.";
+      "Registration successful! Please verify your email.";
 
     form.reset();
 
   } catch (error) {
+    console.error(error);
     message.textContent = error.message;
   }
 });
