@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopkeeper Registration | Local Shop Connect</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      padding: 20px;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 430px;
+      margin: 35px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px #0001;
+    }
+
+    h2 {
+      text-align: center;
+      color: #166534;
+    }
+
+    p {
+      text-align: center;
+      color: #64748b;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 7px;
+      background: #16a34a;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h2>🏪 Shopkeeper Registration</h2>
+
+    <p>Register your local shop</p>
+
+    <form id="shopkeeperForm">
+
+      <input
+        type="text"
+        id="ownerName"
+        placeholder="Shop Owner Name"
+        required
+      >
+
+      <input
+        type="text"
+        id="shopName"
+        placeholder="Shop Name"
+        required
+      >
+
+      <input
+        type="email"
+        id="email"
+        placeholder="Email Address"
+        required
+      >
+
+      <input
+        type="tel"
+        id="phone"
+        placeholder="Mobile Number"
+        required
+      >
+
+      <input
+        type="text"
+        id="shopAddress"
+        placeholder="Shop Address"
+        required
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Create Password"
+        minlength="8"
+        required
+      >
+
+      <button type="submit">
+        Register as Shopkeeper
+      </button>
+
+    </form>
+
+    <div id="message"></div>
+
+  </div>
+
+</body>
+</html>
